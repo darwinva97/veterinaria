@@ -1,0 +1,109 @@
+---
+const reasons = [
+  {
+    icon: "🎓",
+    title: "Equipo certificado",
+    description: "Todos nuestros veterinarios están colegiados y en constante capacitación internacional.",
+  },
+  {
+    icon: "🔧",
+    title: "Equipos modernos",
+    description: "Contamos con tecnología de punta: ecografía, rayos X digital, laboratorio in-house.",
+  },
+  {
+    icon: "🕐",
+    title: "Emergencias 24h",
+    description: "Atención de emergencias las 24 horas del día, los 365 días del año sin excepción.",
+  },
+  {
+    icon: "💰",
+    title: "Precios justos",
+    description: "Tarifas transparentes y accesibles. Ofrecemos planes de pago y promociones mensuales.",
+  },
+  {
+    icon: "❤️",
+    title: "Amor por los animales",
+    description: "Tratamos a cada mascota como si fuera nuestra. El bienestar animal es nuestra prioridad.",
+  },
+  {
+    icon: "📋",
+    title: "Seguimiento post-consulta",
+    description: "Te acompañamos después de cada visita con seguimiento telefónico y recomendaciones.",
+  },
+];
+---
+
+<section class="section section-warm">
+  <div class="container">
+    <span class="badge badge-amber section-badge">¿Por qué elegirnos?</span>
+    <h2 class="section-title">Lo que nos hace diferentes</h2>
+    <p class="section-subtitle">
+      Más que una clínica, somos una familia comprometida con el bienestar de tus mascotas
+    </p>
+
+    <div class="reasons-grid">
+      {reasons.map((reason) => (
+        <div class="reason-card">
+          <span class="reason-icon">{reason.icon}</span>
+          <h3 class="reason-title">{reason.title}</h3>
+          <p class="reason-desc">{reason.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 1rem;
+  }
+
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .reason-card {
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: center;
+    transition: all var(--transition);
+    border: 1px solid rgba(255,255,255,0.5);
+  }
+
+  .reason-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    background: #fff;
+  }
+
+  .reason-icon {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .reason-title {
+    font-size: 1.15rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .reason-desc {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .reasons-grid {
+      grid-template-columns: 1fr;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+  }
+</style>

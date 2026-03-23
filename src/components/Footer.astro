@@ -1,0 +1,259 @@
+---
+const servicios = [
+  { label: "Consulta General", href: "/servicios" },
+  { label: "Vacunación", href: "/servicios" },
+  { label: "Cirugía", href: "/servicios" },
+  { label: "Laboratorio", href: "/servicios" },
+  { label: "Emergencias 24h", href: "/servicios" },
+  { label: "Grooming", href: "/servicios" },
+];
+
+const horarios = [
+  { dia: "Lunes - Viernes", hora: "8:00 - 20:00" },
+  { dia: "Sábado", hora: "8:00 - 18:00" },
+  { dia: "Domingo", hora: "9:00 - 14:00" },
+  { dia: "Emergencias", hora: "24 horas" },
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <span class="footer-logo-icon">🐾</span>
+          <span class="footer-logo-text">PetVida</span>
+        </a>
+        <p class="footer-tagline">Cuidando a tu mejor amigo desde 2015</p>
+        <p class="footer-desc">
+          Somos una clínica veterinaria comprometida con la salud y el bienestar de tus mascotas.
+          Contamos con un equipo de profesionales altamente capacitados.
+        </p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook" class="social-link">FB</a>
+          <a href="#" aria-label="Instagram" class="social-link">IG</a>
+          <a href="#" aria-label="TikTok" class="social-link">TK</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Servicios</h4>
+        <ul class="footer-links">
+          {servicios.map((s) => (
+            <li><a href={s.href}>{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Horarios</h4>
+        <ul class="footer-schedule">
+          {horarios.map((h) => (
+            <li>
+              <span class="schedule-day">{h.dia}</span>
+              <span class="schedule-time">{h.hora}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Contacto</h4>
+        <ul class="footer-contact">
+          <li>📍 Av. La Molina 1250, La Molina, Lima</li>
+          <li>📞 (01) 345-6789</li>
+          <li>📱 WhatsApp: 987-654-321</li>
+          <li>✉️ contacto@petvida.pe</li>
+        </ul>
+        <div class="emergency-box">
+          <span class="emergency-label">🚨 Emergencias 24 horas</span>
+          <a href="tel:987654321" class="emergency-number">987-654-321</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 PetVida - Clínica Veterinaria. Todos los derechos reservados.</p>
+      <p>La Molina, Lima, Perú</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--text);
+    color: #cbd5e1;
+    padding: 4rem 0 0;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 3rem;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-logo-icon {
+    font-size: 1.8rem;
+  }
+
+  .footer-logo-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  .footer-tagline {
+    color: var(--accent);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+
+  .footer-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-right: 0.5rem;
+    transition: background var(--transition);
+  }
+
+  .social-link:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .footer-heading {
+    font-family: 'Nunito', sans-serif;
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-links {
+    list-style: none;
+  }
+
+  .footer-links li {
+    margin-bottom: 0.6rem;
+  }
+
+  .footer-links a {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    transition: color var(--transition);
+  }
+
+  .footer-links a:hover {
+    color: var(--primary);
+  }
+
+  .footer-schedule {
+    list-style: none;
+  }
+
+  .footer-schedule li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+    gap: 1rem;
+  }
+
+  .schedule-day {
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+
+  .schedule-time {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .footer-contact {
+    list-style: none;
+  }
+
+  .footer-contact li {
+    margin-bottom: 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  .emergency-box {
+    margin-top: 1.2rem;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .emergency-label {
+    display: block;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    color: #fca5a5;
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+  }
+
+  .emergency-number {
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+  }
+
+  .emergency-number:hover {
+    color: var(--accent);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 3rem;
+    padding: 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #64748b;
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+    .footer-bottom {
+      flex-direction: column;
+      text-align: center;
+      gap: 0.5rem;
+    }
+  }
+</style>

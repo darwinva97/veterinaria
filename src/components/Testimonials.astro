@@ -1,0 +1,127 @@
+---
+const testimonials = [
+  {
+    name: "María Elena Soto",
+    pet: "Luna (Golden Retriever)",
+    avatar: "🐕",
+    text: "Llevé a Luna con un problema digestivo serio y el Dr. Huamán la atendió de inmediato. En pocos días ya estaba corriendo como siempre. El seguimiento post-consulta fue increíble, nos llamaron 3 veces para saber cómo seguía. ¡Gracias PetVida!",
+    rating: 5,
+  },
+  {
+    name: "Jorge Mendoza",
+    pet: "Michi (Gato Persa)",
+    avatar: "🐈",
+    text: "Michi tenía un problema en la piel que ningún otro veterinario pudo resolver. La Dra. Valentina dio con el diagnóstico al primer intento. Ahora su pelo está más bonito que nunca. Los precios son muy justos para la calidad de atención.",
+    rating: 5,
+  },
+  {
+    name: "Claudia Ramírez",
+    pet: "Rocky (Bulldog Francés)",
+    avatar: "🐾",
+    text: "Rocky necesitó una cirugía de emergencia un domingo a las 3am. El Dr. Flores respondió al instante y le salvó la vida. No tengo palabras para agradecer al equipo de PetVida. Son los mejores veterinarios de Lima, sin duda.",
+    rating: 5,
+  },
+];
+---
+
+<section class="section">
+  <div class="container">
+    <span class="badge badge-green section-badge">Testimonios</span>
+    <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+    <p class="section-subtitle">
+      La satisfacción de nuestros pacientes y sus familias es nuestra mejor carta de presentación
+    </p>
+
+    <div class="testimonials-grid">
+      {testimonials.map((t) => (
+        <div class="testimonial-card card">
+          <div class="testimonial-stars">
+            {"★".repeat(t.rating)}
+          </div>
+          <p class="testimonial-text">"{t.text}"</p>
+          <div class="testimonial-author">
+            <span class="testimonial-avatar">{t.avatar}</span>
+            <div>
+              <strong class="testimonial-name">{t.name}</strong>
+              <span class="testimonial-pet">{t.pet}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 1rem;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .testimonial-card {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .testimonial-stars {
+    color: var(--accent);
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+  }
+
+  .testimonial-text {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    flex-grow: 1;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .testimonial-avatar {
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-alt);
+    border-radius: 50%;
+  }
+
+  .testimonial-name {
+    display: block;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+  }
+
+  .testimonial-pet {
+    display: block;
+    color: var(--text-light);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 768px) {
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  }
+</style>

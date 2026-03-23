@@ -1,0 +1,231 @@
+---
+const navLinks = [
+  { href: "/", label: "Inicio" },
+  { href: "/servicios", label: "Servicios" },
+  { href: "/#equipo", label: "Equipo" },
+  { href: "/#tienda", label: "Tienda" },
+  { href: "/#blog", label: "Blog" },
+  { href: "/#contacto", label: "Contacto" },
+];
+---
+
+<div class="top-bar">
+  <div class="container top-bar-inner">
+    <span class="top-bar-text">Horario: Lun - Sáb 8:00 - 20:00 | Dom 9:00 - 14:00</span>
+    <a href="tel:987654321" class="emergency-phone">🚨 Emergencias 24h: 987-654-321</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <span class="logo-icon">🐾</span>
+      <span class="logo-text">PetVida</span>
+    </a>
+
+    <nav class="nav" id="main-nav">
+      {navLinks.map((link) => (
+        <a href={link.href} class="nav-link">{link.label}</a>
+      ))}
+    </nav>
+
+    <a href="/#contacto" class="btn btn-primary header-cta">Agendar Cita</a>
+
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav class="mobile-nav">
+    {navLinks.map((link) => (
+      <a href={link.href} class="mobile-nav-link">{link.label}</a>
+    ))}
+    <a href="/#contacto" class="btn btn-primary" style="margin-top: 1rem; width: 100%; justify-content: center;">Agendar Cita</a>
+  </nav>
+</div>
+
+<style>
+  .top-bar {
+    background: var(--primary-dark);
+    color: #fff;
+    font-size: 0.85rem;
+    padding: 0.4rem 0;
+  }
+
+  .top-bar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .top-bar-text {
+    opacity: 0.9;
+  }
+
+  .emergency-phone {
+    color: var(--warm);
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .emergency-phone:hover {
+    color: #fff;
+  }
+
+  .header {
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    gap: 1.5rem;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .logo-icon {
+    font-size: 2rem;
+  }
+
+  .logo-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-link {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    color: var(--text);
+    font-size: 0.95rem;
+    position: relative;
+    padding: 0.3rem 0;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: width var(--transition);
+  }
+
+  .nav-link:hover {
+    color: var(--primary);
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .header-cta {
+    font-size: 0.9rem;
+    padding: 0.65rem 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+
+  .mobile-toggle span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+
+  .mobile-menu {
+    display: none;
+    background: #fff;
+    border-top: 1px solid #e2e8f0;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .mobile-menu.active {
+    display: block;
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-nav-link {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    color: var(--text);
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius-md);
+    transition: background var(--transition);
+  }
+
+  .mobile-nav-link:hover {
+    background: var(--bg-alt);
+    color: var(--primary);
+  }
+
+  @media (max-width: 900px) {
+    .nav, .header-cta {
+      display: none;
+    }
+    .mobile-toggle {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .top-bar-text {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('mobile-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    menu?.classList.toggle('active');
+  });
+</script>

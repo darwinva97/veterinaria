@@ -1,0 +1,235 @@
+---
+const stats = [
+  { number: "15,000+", label: "Mascotas atendidas" },
+  { number: "10+", label: "Años de experiencia" },
+  { number: "24/7", label: "Emergencias" },
+  { number: "98%", label: "Clientes satisfechos" },
+];
+
+const badges = [
+  { icon: "🏅", label: "Colegio Médico Veterinario del Perú" },
+  { icon: "✅", label: "Certificación ISO 9001" },
+];
+---
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="hero-badges">
+        {badges.map((b) => (
+          <span class="badge badge-green">{b.icon} {b.label}</span>
+        ))}
+      </div>
+
+      <h1 class="hero-title">
+        El mejor cuidado para tu
+        <span class="hero-highlight">mejor amigo</span>
+      </h1>
+
+      <p class="hero-text">
+        Clínica veterinaria con más de 10 años de experiencia cuidando mascotas en Lima.
+        Ofrecemos atención integral con el equipo más comprometido y la tecnología más moderna.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contacto" class="btn btn-primary btn-lg">🗓️ Agendar Cita</a>
+        <a href="/servicios" class="btn btn-outline btn-lg">Nuestros Servicios →</a>
+      </div>
+
+      <div class="hero-stats">
+        {stats.map((stat) => (
+          <div class="hero-stat">
+            <span class="stat-number">{stat.number}</span>
+            <span class="stat-label">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-image-wrapper">
+        <img
+          src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=700&fit=crop"
+          alt="Perro feliz en clínica veterinaria"
+          class="hero-image"
+          width="600"
+          height="700"
+          loading="eager"
+        />
+        <div class="hero-float-card top-card">
+          <span class="float-emoji">💚</span>
+          <div>
+            <strong>Consulta desde</strong>
+            <span class="float-price">S/ 50</span>
+          </div>
+        </div>
+        <div class="hero-float-card bottom-card">
+          <span class="float-emoji">⭐</span>
+          <div>
+            <strong>4.9/5 en Google</strong>
+            <span class="float-sub">+500 reseñas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: linear-gradient(135deg, var(--bg-alt) 0%, #fff 50%, var(--warm) 100%);
+    padding: 4rem 0 3rem;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    margin-bottom: 1.5rem;
+    line-height: 1.15;
+  }
+
+  .hero-highlight {
+    color: var(--primary);
+    position: relative;
+  }
+
+  .hero-text {
+    font-size: 1.15rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    max-width: 520px;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.05rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-number {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    color: var(--primary);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+
+  .hero-visual {
+    position: relative;
+  }
+
+  .hero-image-wrapper {
+    position: relative;
+  }
+
+  .hero-image {
+    border-radius: var(--radius-xl);
+    object-fit: cover;
+    width: 100%;
+    max-height: 550px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hero-float-card {
+    position: absolute;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.3rem;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+  }
+
+  .hero-float-card strong {
+    display: block;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .float-emoji {
+    font-size: 1.5rem;
+  }
+
+  .float-price {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+
+  .float-sub {
+    color: var(--text-light);
+    font-size: 0.8rem;
+  }
+
+  .top-card {
+    top: 2rem;
+    right: -1rem;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .bottom-card {
+    bottom: 3rem;
+    left: -1rem;
+    animation: float 3s ease-in-out infinite 1.5s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @media (max-width: 900px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      text-align: center;
+    }
+    .hero-badges { justify-content: center; }
+    .hero-text { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { max-width: 400px; margin: 0 auto; }
+    .top-card { right: 0; }
+    .bottom-card { left: 0; }
+  }
+</style>

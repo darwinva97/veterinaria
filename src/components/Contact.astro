@@ -1,0 +1,233 @@
+---
+const serviceOptions = [
+  "Consulta General",
+  "Vacunación",
+  "Laboratorio",
+  "Odontología",
+  "Cirugía",
+  "Grooming",
+  "Hospitalización",
+  "Emergencias",
+  "Otro",
+];
+
+const petTypes = [
+  "Perro",
+  "Gato",
+  "Conejo",
+  "Hamster",
+  "Ave",
+  "Reptil",
+  "Otro",
+];
+---
+
+<section class="section section-alt" id="contacto">
+  <div class="container">
+    <span class="badge badge-green section-badge">Contáctanos</span>
+    <h2 class="section-title">Agenda tu cita hoy</h2>
+    <p class="section-subtitle">
+      Completa el formulario y nos comunicaremos contigo para confirmar tu cita
+    </p>
+
+    <div class="contact-grid">
+      <div class="contact-form-wrapper">
+        <form class="contact-form" action="#" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Tu nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej: María García" required />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="Ej: 987 654 321" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" placeholder="Ej: maria@email.com" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="mascota">Nombre de tu mascota</label>
+              <input type="text" id="mascota" name="mascota" placeholder="Ej: Luna" required />
+            </div>
+            <div class="form-group">
+              <label for="tipo">Tipo de mascota</label>
+              <select id="tipo" name="tipo" required>
+                <option value="">Seleccionar...</option>
+                {petTypes.map((type) => (
+                  <option value={type}>{type}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="servicio">Servicio</label>
+              <select id="servicio" name="servicio" required>
+                <option value="">Seleccionar servicio...</option>
+                {serviceOptions.map((s) => (
+                  <option value={s}>{s}</option>
+                ))}
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fecha">Fecha preferida</label>
+              <input type="date" id="fecha" name="fecha" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notas">Notas adicionales</label>
+            <textarea id="notas" name="notas" placeholder="Cuéntanos más sobre tu mascota o el motivo de la consulta..." rows="4"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit">🗓️ Agendar Cita</button>
+        </form>
+      </div>
+
+      <div class="contact-info">
+        <div class="info-card">
+          <h3>📍 Ubicación</h3>
+          <p>Av. La Molina 1250, La Molina<br />Lima, Perú</p>
+          <a href="https://maps.google.com" target="_blank" rel="noopener" class="info-link">Ver en Google Maps →</a>
+        </div>
+
+        <div class="info-card">
+          <h3>📞 Teléfonos</h3>
+          <p>Central: (01) 345-6789</p>
+          <p>Cel: 987-654-321</p>
+          <a href="https://wa.me/51987654321" target="_blank" rel="noopener" class="btn btn-primary btn-whatsapp">💬 WhatsApp</a>
+        </div>
+
+        <div class="info-card">
+          <h3>🕐 Horarios</h3>
+          <p>Lun - Vie: 8:00 - 20:00</p>
+          <p>Sábado: 8:00 - 18:00</p>
+          <p>Domingo: 9:00 - 14:00</p>
+        </div>
+
+        <div class="info-card emergency-card">
+          <h3>🚨 Emergencias 24 horas</h3>
+          <p>Atención inmediata todos los días</p>
+          <a href="tel:987654321" class="emergency-tel">987-654-321</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 1rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-form-wrapper {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .btn-submit {
+    width: 100%;
+    justify-content: center;
+    padding: 1rem;
+    font-size: 1.05rem;
+    margin-top: 0.5rem;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .info-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .info-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .info-card p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .info-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .btn-whatsapp {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+  }
+
+  .emergency-card {
+    background: linear-gradient(135deg, #fef2f2, #fff1f2);
+    border: 2px solid #fecaca;
+  }
+
+  .emergency-card h3 {
+    color: #dc2626;
+  }
+
+  .emergency-tel {
+    display: block;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #dc2626;
+    margin-top: 0.5rem;
+  }
+
+  .emergency-tel:hover {
+    color: #b91c1c;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+    .contact-form-wrapper {
+      padding: 1.5rem;
+    }
+  }
+</style>

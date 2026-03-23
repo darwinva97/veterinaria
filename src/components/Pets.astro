@@ -1,0 +1,88 @@
+---
+const pets = [
+  { icon: "🐕", name: "Perros", desc: "Todas las razas y tamaños" },
+  { icon: "🐈", name: "Gatos", desc: "Felinos domésticos y exóticos" },
+  { icon: "🐇", name: "Conejos", desc: "Cuidado especializado" },
+  { icon: "🐹", name: "Hamsters", desc: "Pequeños roedores" },
+  { icon: "🦜", name: "Aves", desc: "Loros, canarios y más" },
+  { icon: "🐢", name: "Reptiles", desc: "Tortugas, iguanas y otros" },
+];
+---
+
+<section class="section section-alt" id="mascotas">
+  <div class="container">
+    <span class="badge badge-blue section-badge">Atendemos</span>
+    <h2 class="section-title">Todo tipo de mascotas</h2>
+    <p class="section-subtitle">
+      No importa qué tipo de mascota tengas, estamos preparados para cuidarla con amor y profesionalismo
+    </p>
+
+    <div class="pets-grid">
+      {pets.map((pet) => (
+        <div class="pet-card">
+          <span class="pet-icon">{pet.icon}</span>
+          <h3 class="pet-name">{pet.name}</h3>
+          <p class="pet-desc">{pet.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 1rem;
+  }
+
+  .pets-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
+  }
+
+  .pet-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 2rem 1rem;
+    text-align: center;
+    transition: all var(--transition);
+    border: 2px solid transparent;
+    cursor: default;
+  }
+
+  .pet-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .pet-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.8rem;
+  }
+
+  .pet-name {
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .pet-desc {
+    color: var(--text-light);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 900px) {
+    .pets-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 500px) {
+    .pets-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,165 @@
+---
+const services = [
+  {
+    icon: "🩺",
+    title: "Consulta General",
+    description: "Evaluación completa del estado de salud de tu mascota con examen físico detallado.",
+    price: "S/ 50 - S/ 80",
+  },
+  {
+    icon: "💉",
+    title: "Vacunación",
+    description: "Programa completo de vacunación para cachorros, adultos y gatos. Carnet de vacunación incluido.",
+    price: "S/ 30 - S/ 120",
+  },
+  {
+    icon: "🔬",
+    title: "Laboratorio",
+    description: "Análisis de sangre, orina, heces y más. Resultados en 24 horas con equipos modernos.",
+    price: "S/ 60 - S/ 250",
+  },
+  {
+    icon: "🦷",
+    title: "Odontología",
+    description: "Limpieza dental, extracciones y tratamiento de enfermedades periodontales.",
+    price: "S/ 150 - S/ 400",
+  },
+  {
+    icon: "✂️",
+    title: "Cirugía",
+    description: "Cirugías programadas y de emergencia con anestesia segura y monitoreo continuo.",
+    price: "S/ 300 - S/ 2,000",
+  },
+  {
+    icon: "🛁",
+    title: "Grooming",
+    description: "Baño medicado, corte de pelo, limpieza de oídos y corte de uñas profesional.",
+    price: "S/ 40 - S/ 120",
+  },
+  {
+    icon: "🏥",
+    title: "Hospitalización",
+    description: "Cuidados intensivos las 24 horas con monitoreo constante y atención personalizada.",
+    price: "S/ 150 - S/ 500/día",
+  },
+  {
+    icon: "🚨",
+    title: "Emergencias 24h",
+    description: "Atención de urgencias las 24 horas del día, los 365 días del año. Siempre disponibles.",
+    price: "S/ 100 - S/ 300",
+  },
+];
+---
+
+<section class="section section-alt" id="servicios">
+  <div class="container">
+    <span class="badge badge-green section-badge">Nuestros Servicios</span>
+    <h2 class="section-title">Todo lo que tu mascota necesita</h2>
+    <p class="section-subtitle">
+      Ofrecemos una atención integral con los mejores profesionales y equipos de última generación
+    </p>
+
+    <div class="services-grid">
+      {services.map((service) => (
+        <div class="service-card card">
+          <span class="emoji-icon">{service.icon}</span>
+          <h3 class="service-title">{service.title}</h3>
+          <p class="service-desc">{service.description}</p>
+          <div class="service-price">
+            <span class="price-label">Desde</span>
+            <span class="price-value">{service.price}</span>
+          </div>
+          <a href="/servicios" class="service-link">Ver más →</a>
+        </div>
+      ))}
+    </div>
+
+    <div class="services-cta">
+      <a href="/servicios" class="btn btn-primary">Ver todos los servicios</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-badge {
+    display: inline-block;
+    margin: 0 auto 1rem;
+    text-align: center;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .service-title {
+    font-size: 1.15rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .service-desc {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1.2rem;
+    line-height: 1.6;
+  }
+
+  .service-price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .price-label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .price-value {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 1.05rem;
+  }
+
+  .service-link {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--secondary);
+  }
+
+  .service-link:hover {
+    color: var(--primary);
+  }
+
+  .services-cta {
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 1024px) {
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

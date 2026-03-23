@@ -1,0 +1,367 @@
+---
+import Page from '../../layouts/Page.astro';
+
+const services = [
+  {
+    icon: "🩺",
+    title: "Consulta General",
+    description: "Evaluación completa del estado de salud de tu mascota. Nuestros veterinarios realizan un examen físico exhaustivo para detectar cualquier anomalía y prevenir enfermedades.",
+    includes: ["Examen físico completo", "Control de peso y temperatura", "Revisión de oídos, ojos y boca", "Auscultación cardíaca y pulmonar", "Recomendaciones de alimentación", "Carnet de salud actualizado"],
+    price: "S/ 50 - S/ 80",
+    duration: "30 - 45 minutos",
+  },
+  {
+    icon: "💉",
+    title: "Vacunación",
+    description: "Programa completo de vacunación para proteger a tu mascota contra enfermedades peligrosas. Seguimos los protocolos internacionales más actualizados.",
+    includes: ["Evaluación previa a la vacunación", "Vacunas importadas de alta calidad", "Carnet de vacunación oficial", "Calendario personalizado", "Recordatorios de refuerzos", "Desparasitación incluida (primera vez)"],
+    price: "S/ 30 - S/ 120",
+    duration: "20 - 30 minutos",
+  },
+  {
+    icon: "🔬",
+    title: "Laboratorio Clínico",
+    description: "Análisis clínicos con resultados rápidos y precisos. Contamos con equipos de última generación para hemogramas, bioquímicas, uroanálisis y más.",
+    includes: ["Hemograma completo", "Perfil bioquímico", "Uroanálisis", "Coproparasitológico", "Citologías", "Resultados en 24 horas"],
+    price: "S/ 60 - S/ 250",
+    duration: "Resultados en 24h",
+  },
+  {
+    icon: "🦷",
+    title: "Odontología Veterinaria",
+    description: "Cuidado dental profesional para tu mascota. La salud bucal es fundamental para prevenir enfermedades sistémicas y mejorar la calidad de vida.",
+    includes: ["Evaluación dental completa", "Limpieza dental con ultrasonido", "Extracciones dentales", "Radiografías dentales", "Tratamiento de gingivitis", "Plan de cuidado dental en casa"],
+    price: "S/ 150 - S/ 400",
+    duration: "1 - 2 horas",
+  },
+  {
+    icon: "✂️",
+    title: "Cirugía",
+    description: "Cirugías programadas y de emergencia realizadas por cirujanos especializados con anestesia inhalada y monitoreo multiparamétrico continuo.",
+    includes: ["Evaluación prequirúrgica", "Anestesia inhalada segura", "Monitoreo multiparamétrico", "Sala de cirugía esterilizada", "Hospitalización post-operatoria", "Control post-quirúrgico gratuito"],
+    price: "S/ 300 - S/ 2,000",
+    duration: "Variable según procedimiento",
+  },
+  {
+    icon: "🛁",
+    title: "Grooming Profesional",
+    description: "Servicio completo de estética y aseo para tu mascota. Trabajamos con productos hipoalergénicos y técnicas que garantizan el bienestar animal.",
+    includes: ["Baño con shampoo especializado", "Corte de pelo según raza", "Limpieza de oídos", "Corte de uñas", "Limpieza de glándulas anales", "Perfumado y lazo/pañoleta"],
+    price: "S/ 40 - S/ 120",
+    duration: "1 - 2 horas",
+  },
+  {
+    icon: "🏥",
+    title: "Hospitalización",
+    description: "Servicio de internamiento con cuidados intensivos las 24 horas. Área climatizada, monitoreo constante y atención personalizada por nuestro equipo.",
+    includes: ["Monitoreo 24 horas", "Área climatizada e individual", "Fluidoterapia y medicación", "Alimentación especial", "Reportes diarios al dueño", "Visitas coordinadas"],
+    price: "S/ 150 - S/ 500/día",
+    duration: "Según necesidad clínica",
+  },
+  {
+    icon: "🚨",
+    title: "Emergencias 24h",
+    description: "Atención de urgencias veterinarias disponible las 24 horas del día, los 365 días del año. Un equipo especializado listo para actuar cuando más lo necesitas.",
+    includes: ["Atención inmediata", "Estabilización del paciente", "Diagnóstico rápido", "Cirugía de emergencia", "Cuidados intensivos", "Comunicación constante con el dueño"],
+    price: "S/ 100 - S/ 300",
+    duration: "Atención inmediata",
+  },
+];
+
+const faqs = [
+  {
+    question: "¿Cada cuánto debo llevar a mi mascota al veterinario?",
+    answer: "Recomendamos una revisión general al menos cada 6 meses para mascotas adultas y cada 3 meses para cachorros, gatitos y mascotas senior (mayores de 7 años).",
+  },
+  {
+    question: "¿Cuándo debo empezar a vacunar a mi cachorro?",
+    answer: "El programa de vacunación inicia a las 6-8 semanas de vida. Es importante completar el esquema de 3 refuerzos antes de que el cachorro tenga contacto con otros perros en la calle.",
+  },
+  {
+    question: "¿Necesito cita previa o puedo ir directamente?",
+    answer: "Recomendamos agendar cita para una mejor atención, pero también aceptamos pacientes sin cita según disponibilidad. Para emergencias, no necesitas cita, ven directamente.",
+  },
+  {
+    question: "¿Ofrecen planes de pago?",
+    answer: "Sí, para procedimientos mayores como cirugías ofrecemos facilidades de pago. Consulta en recepción las opciones disponibles. También aceptamos todas las tarjetas.",
+  },
+  {
+    question: "¿Atienden mascotas exóticas?",
+    answer: "Sí, atendemos conejos, hamsters, aves, reptiles y otros animales exóticos. Contamos con veterinarios con experiencia en medicina de animales no convencionales.",
+  },
+  {
+    question: "¿Qué hago en caso de emergencia fuera de horario?",
+    answer: "Nuestro servicio de emergencias funciona las 24 horas. Llama al 987-654-321 y te atenderemos de inmediato. También puedes venir directamente a la clínica.",
+  },
+];
+---
+
+<Page title="Servicios - PetVida Clínica Veterinaria" description="Conoce todos los servicios veterinarios que ofrecemos: consultas, vacunación, cirugía, laboratorio, emergencias 24h y más.">
+  <section class="services-hero">
+    <div class="container">
+      <span class="badge badge-green">Nuestros Servicios</span>
+      <h1>Cuidado integral para tu mascota</h1>
+      <p class="services-hero-text">
+        Ofrecemos una amplia gama de servicios veterinarios con los mejores profesionales
+        y la tecnología más avanzada de Lima
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="services-detailed">
+        {services.map((service, i) => (
+          <div class={`service-detail ${i % 2 === 1 ? 'reverse' : ''}`} id={service.title.toLowerCase().replace(/\s+/g, '-')}>
+            <div class="service-detail-content">
+              <span class="service-detail-icon">{service.icon}</span>
+              <h2 class="service-detail-title">{service.title}</h2>
+              <p class="service-detail-desc">{service.description}</p>
+
+              <div class="service-meta">
+                <div class="meta-item">
+                  <span class="meta-label">Precio</span>
+                  <span class="meta-value price">{service.price}</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label">Duración</span>
+                  <span class="meta-value">{service.duration}</span>
+                </div>
+              </div>
+
+              <div class="service-includes">
+                <h4>Incluye:</h4>
+                <ul>
+                  {service.includes.map((item) => (
+                    <li>✓ {item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <a href="/#contacto" class="btn btn-primary">Agendar este servicio</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <span class="badge badge-amber faq-badge">Preguntas Frecuentes</span>
+      <h2 class="section-title">Resolvemos tus dudas</h2>
+      <p class="section-subtitle">
+        Las preguntas más comunes de nuestros clientes sobre el cuidado de sus mascotas
+      </p>
+
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details class="faq-item">
+            <summary class="faq-question">{faq.question}</summary>
+            <p class="faq-answer">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="faq-cta">
+        <p>¿Tienes otra pregunta?</p>
+        <a href="/#contacto" class="btn btn-primary">Contáctanos</a>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .services-hero {
+    background: linear-gradient(135deg, var(--bg-alt) 0%, var(--warm) 100%);
+    padding: 5rem 0 4rem;
+    text-align: center;
+  }
+
+  .services-hero h1 {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .services-hero-text {
+    color: var(--text-light);
+    font-size: 1.15rem;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .services-detailed {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  .service-detail {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding: 2.5rem;
+    background: #fff;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #e2e8f0;
+  }
+
+  .service-detail-icon {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .service-detail-title {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-detail-desc {
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-meta {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .meta-label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .meta-value {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+
+  .meta-value.price {
+    color: var(--primary);
+  }
+
+  .service-includes {
+    margin-bottom: 1.5rem;
+  }
+
+  .service-includes h4 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .service-includes ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+
+  .service-includes li {
+    color: var(--text-light);
+    font-size: 0.9rem;
+  }
+
+  .service-detail-content {
+    flex: 1;
+  }
+
+  .faq-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 1rem;
+  }
+
+  .faq-list {
+    max-width: 750px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .faq-item {
+    background: #fff;
+    border-radius: var(--radius-md);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    transition: box-shadow var(--transition);
+  }
+
+  .faq-item[open] {
+    box-shadow: var(--shadow-md);
+  }
+
+  .faq-question {
+    padding: 1.2rem 1.5rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question::after {
+    content: '+';
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+    transition: transform var(--transition);
+  }
+
+  .faq-item[open] .faq-question::after {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    padding: 0 1.5rem 1.2rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+
+  .faq-cta {
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  .faq-cta p {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+  }
+
+  @media (max-width: 768px) {
+    .service-detail {
+      flex-direction: column;
+      padding: 1.5rem;
+    }
+    .service-includes ul {
+      grid-template-columns: 1fr;
+    }
+    .service-meta {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+</style>
